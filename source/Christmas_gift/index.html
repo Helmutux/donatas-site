@@ -166,7 +166,6 @@
     to { filter: brightness(1.08); }
   }
   /* Replay button */
-  .replay {
     position: fixed;
     bottom: 30px;
     left: 50%;
@@ -184,10 +183,8 @@
     transition: opacity 0.5s;
     font-family: inherit;
   }
-  .replay.show {
     opacity: 1;
   }
-  .replay:hover {
     transform: translateX(-50%) scale(1.05);
   }
   /* Title removed */
@@ -209,7 +206,6 @@
     .message .wish {
       font-size: 11px;
     }
-    .replay {
       padding: 10px 20px;
       font-size: 14px;
       bottom: 20px;
@@ -259,13 +255,11 @@
       </div>
     </div>
   </div>
-  <button class="replay" id="replay">🔄 Peržiūrėti dar kartą</button>
 
   <script>
     const scene = document.getElementById('scene');
     const card = document.getElementById('card');
     const cardBack = document.getElementById('cardBack');
-    const replayBtn = document.getElementById('replay');
     const snowContainer = document.getElementById('snow');
 
     // Create snowflakes
@@ -291,7 +285,6 @@
       scene.style.transform = '';
       card.classList.remove('flipped');
       cardBack.classList.remove('glow');
-      replayBtn.classList.remove('show');
 
       // Sequence
       setTimeout(() => {
@@ -318,7 +311,6 @@
 
       setTimeout(() => {
         cardBack.classList.add('glow');
-        replayBtn.classList.add('show');
       }, 5800);
     }
 
@@ -328,7 +320,6 @@
     });
 
     // Replay
-    replayBtn.addEventListener('click', playAnimation);
 
     // Also allow clicking the card to flip early if zoomed
     card.addEventListener('click', () => {
